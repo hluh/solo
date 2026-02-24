@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLO: Боевое Превосходство — Cyberpunk RED Homebrew</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red-primary: #ff0033;
+            --red-dark: #cc0029;
+            --red-glow: #ff3366;
+            --yellow-accent: #ffcc00;
+            --cyan-accent: #00ffff;
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --bg-card: #111111;
+            --bg-card-hover: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-muted: #888888;
+            --border-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 49.5%, rgba(255, 0, 51, 0.03) 49.5%, rgba(255, 0, 51, 0.03) 50.5%, transparent 50.5%),
+                linear-gradient(0deg, transparent 49.5%, rgba(255, 0, 51, 0.03) 49.5%, rgba(255, 0, 51, 0.03) 50.5%, transparent 50.5%);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .cover {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1a0a0a 50%, var(--bg-darker) 100%);
+            border: 3px solid var(--red-primary);
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 0, 51, 0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background: var(--red-primary);
+            color: var(--bg-dark);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 5px 20px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .cover h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4em;
+            font-weight: 900;
+            color: var(--red-primary);
+            text-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .cover-subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            color: var(--yellow-accent);
+            letter-spacing: 8px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .cover-description {
+            font-size: 1.1em;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .cover-version {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .section {
+            background: var(--bg-card);
+            border-left: 4px solid var(--red-primary);
+            margin-bottom: 30px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--red-primary), transparent);
+        }
+
+        .section-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--red-primary);
+            color: var(--bg-dark);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 5px 15px;
+        }
+
+        .section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8em;
+            color: var(--red-primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            letter-spacing: 2px;
+        }
+
+        .section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3em;
+            color: var(--yellow-accent);
+            margin: 25px 0 15px 0;
+            letter-spacing: 1px;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .section strong {
+            color: var(--text-primary);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        .data-table thead {
+            background: linear-gradient(90deg, var(--red-dark), var(--red-primary));
+        }
+
+        .data-table th {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--bg-dark);
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .data-table tbody tr {
+            background: var(--bg-darker);
+            transition: background 0.2s;
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background: rgba(255, 0, 51, 0.03);
+        }
+
+        .data-table tbody tr:nth-child(even):hover {
+            background: var(--bg-card-hover);
+        }
+
+        .stat-bonus {
+            color: var(--cyan-accent);
+            font-family: 'Share Tech Mono', monospace;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            color: var(--yellow-accent);
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .technique-card {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, rgba(255, 0, 51, 0.05) 100%);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--red-primary);
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .technique-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at bottom right, rgba(255, 0, 51, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .technique-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .technique-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4em;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        .technique-rank {
+            background: var(--red-primary);
+            color: var(--bg-dark);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 5px 12px;
+            letter-spacing: 1px;
+        }
+
+        .technique-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .technique-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-label {
+            color: var(--text-muted);
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta-value {
+            color: var(--cyan-accent);
+            font-family: 'Share Tech Mono', monospace;
+            font-weight: 600;
+        }
+
+        .technique-description {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .technique-effect {
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .technique-effect h4 {
+            color: var(--cyan-accent);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .effect-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .effect-list li {
+            color: var(--text-secondary);
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .effect-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--red-primary);
+        }
+
+        .technique-limit {
+            background: rgba(255, 204, 0, 0.1);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            padding: 10px 15px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .limit-icon {
+            color: var(--yellow-accent);
+            font-size: 1.2em;
+        }
+
+        .limit-text {
+            color: var(--yellow-accent);
+            font-size: 0.9em;
+        }
+
+        .implant-card {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, rgba(0, 255, 255, 0.03) 100%);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .implant-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .implant-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3em;
+            color: var(--text-primary);
+        }
+
+        .implant-tier {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 5px 12px;
+            letter-spacing: 1px;
+        }
+
+        .tier-3 {
+            background: var(--yellow-accent);
+            color: var(--bg-dark);
+        }
+
+        .tier-4 {
+            background: var(--red-primary);
+            color: var(--bg-dark);
+        }
+
+        .tier-5 {
+            background: linear-gradient(90deg, var(--cyan-accent), var(--red-primary));
+            color: var(--bg-dark);
+        }
+
+        .implant-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+        }
+
+        .implant-stat {
+            text-align: center;
+        }
+
+        .implant-stat-label {
+            color: var(--text-muted);
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .implant-stat-value {
+            color: var(--cyan-accent);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+
+        .implant-description {
+            color: var(--text-secondary);
+            margin: 15px 0;
+            line-height: 1.7;
+        }
+
+        .implant-warning {
+            background: rgba(255, 0, 51, 0.1);
+            border: 1px solid rgba(255, 0, 51, 0.3);
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .implant-warning h4 {
+            color: var(--red-primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .implant-warning p {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin: 0;
+        }
+
+        .warning-box {
+            background: rgba(255, 0, 51, 0.1);
+            border: 2px solid var(--red-primary);
+            padding: 20px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .warning-box::before {
+            content: '⚠';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--red-primary);
+            color: var(--bg-dark);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .warning-box h4 {
+            color: var(--red-primary);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .warning-box p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .info-box {
+            background: rgba(0, 255, 255, 0.05);
+            border: 2px solid var(--cyan-accent);
+            padding: 20px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .info-box::before {
+            content: 'i';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--cyan-accent);
+            color: var(--bg-dark);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            border-radius: 50%;
+        }
+
+        .info-box h4 {
+            color: var(--cyan-accent);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .info-box p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .comparison-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        @media (max-width: 700px) {
+            .comparison-block {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparison-item {
+            background: var(--bg-darker);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            letter-spacing: 1px;
+        }
+
+        .comparison-item.standard h4 {
+            color: var(--text-muted);
+        }
+
+        .comparison-item.solo h4 {
+            color: var(--red-primary);
+        }
+
+        .comparison-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .comparison-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .comparison-list li:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-label {
+            color: var(--text-muted);
+        }
+
+        .comparison-value {
+            font-family: 'Share Tech Mono', monospace;
+            font-weight: 600;
+        }
+
+        .comparison-item.standard .comparison-value {
+            color: var(--text-secondary);
+        }
+
+        .comparison-item.solo .comparison-value {
+            color: var(--cyan-accent);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            color: var(--red-primary);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        .footer-disclaimer {
+            color: var(--text-muted);
+            font-size: 0.75em;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--red-primary);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--red-glow);
+        }
+
+        @media (max-width: 600px) {
+            .cover h1 {
+                font-size: 2.5em;
+            }
+
+            .cover-subtitle {
+                font-size: 1em;
+                letter-spacing: 4px;
+            }
+
+            .section {
+                padding: 20px 15px;
+            }
+
+            .technique-card,
+            .implant-card {
+                padding: 15px;
+            }
+
+            .data-table {
+                font-size: 0.85em;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        
+        <!-- ОБЛОЖКА -->
+        <div class="cover">
+            <div class="cover-badge">ХОУМБРЮ ДОПОЛНЕНИЕ</div>
+            <h1>SOLO</h1>
+            <div class="cover-subtitle">БОЕВОЕ ПРЕВОСХОДСТВО</div>
+            <p class="cover-description">
+                Переработанная классовая способность и эндгейм-кибернетика для тех, кто выбрал путь войны. 
+                Стань машиной смерти, которой боится весь Найт-Сити.
+            </p>
+            <div class="cover-version">в1.0 // НАЙТ-СИТИ 2045</div>
+        </div>
+
+        <!-- СЕКЦИЯ 1: ВВЕДЕНИЕ -->
+        <div class="section">
+            <div class="section-number">01</div>
+            <h2>ЗАЧЕМ ЭТО НУЖНО</h2>
+            
+            <p>
+                В оригинальной Киберпанк РЕД способность Solo — <strong>Боевая Осведомлённость</strong> — даёт бонусы к инициативе и восприятию в бою. 
+                Это полезно, но не делает Solo <strong>значительно</strong> опаснее в бою, чем любой другой персонаж с высокой Реакцией и прокачанным оружейным навыком.
+            </p>
+            
+            <p>
+                Эта переработка решает проблему. <strong>Боевое Превосходство</strong> превращает Solo в то, чем он должен быть — 
+                <strong>профессиональную машину убийства</strong>, чьи навыки недоступны другим классам.
+            </p>
+
+            <div class="info-box">
+                <h4>ФИЛОСОФИЯ ДИЗАЙНА</h4>
+                <p>
+                    Solo — это не просто «боец». Solo — это человек, который сделал войну своей профессией. 
+                    Его тело и разум заточены под одну цель: уничтожать врагов максимально эффективно. 
+                    Эта способность отражает годы тренировок, боевого опыта и специализированных имплантов.
+                </p>
+            </div>
+        </div>
+
+        <!-- СЕКЦИЯ 2: БАЗОВЫЕ БОНУСЫ -->
+        <div class="section">
+            <div class="section-number">02</div>
+            <h2>БОЕВОЕ ПРЕВОСХОДСТВО: БАЗОВЫЕ БОНУСЫ</h2>
+            
+            <p>
+                Эти бонусы <strong>всегда активны</strong> и не требуют действий для использования. 
+                Они отражают постоянное превосходство Solo в бою.
+            </p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>РАНГ</th>
+                        <th>ИНИЦИАТИВА</th>
+                        <th>КРИТ. УРОН</th>
+                        <th>СНИЖЕНИЕ УРОНА</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="stat-value">1</span></td>
+                        <td><span class="stat-bonus">+1</span></td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><span class="stat-value">2</span></td>
+                        <td><span class="stat-bonus">+1</span></td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><span class="stat-value">3</span></td>
+                        <td><span class="stat-bonus">+2</span></td>
+                        <td><span class="stat-bonus">+1к6</span></td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><span class="stat-value">4</span></td>
+                        <td><span class="stat-bonus">+2</span></td>
+                        <td><span class="stat-bonus">+1к6</span></td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td><span class="stat-value">5</span></td>
+                        <td><span class="stat-bonus">+3</span></td>
+                        <td><span class="stat-bonus">+2к6</span></td>
+                        <td><span class="stat-bonus">−1</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="stat-value">6</span></td>
+                        <td><span class="stat-bonus">+3</span></td>
+                        <td><span class="stat-bonus">+2к6</span></td>
+                        <td><span class="stat-bonus">−1</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="stat-value">7</span></td>
+                        <td><span class="stat-bonus">+4</span></td>
+                        <td><span class="stat-bonus">+3к6</span></td>
+                        <td><span class="stat-bonus">−2</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="stat-value">8</span></td>
+                        <td><span class="stat-bonus">+4</span></td>
+                        <td><span class="stat-bonus">+3к6</span></td>
+                        <td><span class="stat-bonus">−2</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="stat-value">9</span></td>
+                        <td><span class="stat-bonus">+5</span></td>
+                        <td><span class="stat-bonus">+4к6</span></td>
+                        <td><span class="stat-bonus">−3</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="stat-value">10</span></td>
+                        <td><span class="stat-bonus">+5</span></td>
+                        <td><span class="stat-bonus">+5к6</span></td>
+                        <td><span class="stat-bonus">−4</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>ПОЯСНЕНИЯ</h3>
+            
+            <p>
+                <strong>ИНИЦИАТИВА:</strong> Добавляется к броску инициативы (Реакция + 1к10 + бонус).
+            </p>
+            
+            <p>
+                <strong>КРИТИЧЕСКИЙ УРОН:</strong> При выпадении критического попадания (натуральная 10 + подтверждение), 
+                к итоговому урону добавляются указанные кости. Это в дополнение к стандартному удвоению урона.
+            </p>
+            
+            <p>
+                <strong>СНИЖЕНИЕ УРОНА:</strong> Вычитается из каждого источника урона после применения брони. 
+                Минимальный урон — 1.
+            </p>
+        </div>
+
+        <!-- СЕКЦИЯ 3: БОЕВЫЕ ТЕХНИКИ -->
+        <div class="section">
+            <div class="section-number">03</div>
+            <h2>БОЕВЫЕ ТЕХНИКИ</h2>
+            
+            <p>
+                Боевые техники — это <strong>уникальные действия</strong>, доступные только Solo. 
+                Они разблокируются по мере роста ранга способности и отражают мастерство персонажа в искусстве войны.
+            </p>
+
+            <!-- ТЕХНИКА: РАНГ 1 -->
+            <div class="technique-card">
+                <div class="technique-header">
+                    <span class="technique-name">УБИЙСТВЕННЫЙ ФОКУС</span>
+                    <span class="technique-rank">РАНГ 1</span>
+                </div>
+                
+                <div class="technique-meta">
+                    <div class="technique-meta-item">
+                        <span class="meta-label">Тип:</span>
+                        <span class="meta-value">Пассивная способность</span>
+                    </div>
+                </div>
+                
+                <p class="technique-description">
+                    Solo инстинктивно концентрируется на самой опасной цели, находя её слабые места и предугадывая движения.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ</h4>
+                    <ul class="effect-list">
+                        <li>В начале каждого своего хода можешь выбрать одну цель, которую видишь</li>
+                        <li>До начала следующего хода: <strong>+1 к атакам</strong> против этой цели</li>
+                        <li>Смена цели — бесплатно в начале хода</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ТЕХНИКА: РАНГ 4 -->
+            <div class="technique-card">
+                <div class="technique-header">
+                    <span class="technique-name">НЕУМОЛИМЫЙ</span>
+                    <span class="technique-rank">РАНГ 4</span>
+                </div>
+                
+                <div class="technique-meta">
+                    <div class="technique-meta-item">
+                        <span class="meta-label">Тип:</span>
+                        <span class="meta-value">Пассивная способность</span>
+                    </div>
+                </div>
+                
+                <p class="technique-description">
+                    Solo научился игнорировать боль и продолжать сражаться даже тогда, 
+                    когда обычный человек давно бы упал. Адреналин, тренировки и имплантаты 
+                    позволяют ему функционировать на пределе возможностей.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ</h4>
+                    <ul class="effect-list">
+                        <li>Игнорируешь штраф −2 от состояния <strong>Тяжело Ранен</strong></li>
+                        <li>При падении до 0 ОЗ можешь действовать ещё <strong>1 полный раунд</strong> перед тем, как упасть</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ТЕХНИКА: РАНГ 6 -->
+            <div class="technique-card">
+                <div class="technique-header">
+                    <span class="technique-name">ЭКЗЕКУЦИЯ</span>
+                    <span class="technique-rank">РАНГ 6</span>
+                </div>
+                
+                <div class="technique-meta">
+                    <div class="technique-meta-item">
+                        <span class="meta-label">Тип:</span>
+                        <span class="meta-value">Действие</span>
+                    </div>
+                    <div class="technique-meta-item">
+                        <span class="meta-label">Условие:</span>
+                        <span class="meta-value">Цель на ≤50% ОЗ</span>
+                    </div>
+                </div>
+                
+                <p class="technique-description">
+                    Когда враг ранен и ослаблен, Solo наносит точный, смертельный удар. 
+                    Это не просто атака — это хладнокровная казнь.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ</h4>
+                    <ul class="effect-list">
+                        <li>Можно использовать только против цели, у которой осталось <strong>50% ОЗ или меньше</strong></li>
+                        <li>Совершаешь атаку с <strong>+2 к попаданию</strong></li>
+                        <li>При попадании — <strong>автоматический критический удар</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="technique-limit">
+                    <span class="limit-icon">⚡</span>
+                    <span class="limit-text">ОГРАНИЧЕНИЕ: 1 раз за бой.</span>
+                </div>
+            </div>
+
+            <!-- ТЕХНИКА: РАНГ 8 -->
+            <div class="technique-card">
+                <div class="technique-header">
+                    <span class="technique-name">АУРА УГРОЗЫ</span>
+                    <span class="technique-rank">РАНГ 8</span>
+                </div>
+                
+                <div class="technique-meta">
+                    <div class="technique-meta-item">
+                        <span class="meta-label">Тип:</span>
+                        <span class="meta-value">Пассивная способность</span>
+                    </div>
+                </div>
+                
+                <p class="technique-description">
+                    Само присутствие Solo на поле боя внушает страх. Враги чувствуют исходящую от него 
+                    угрозу на подсознательном уровне — каждый инстинкт кричит им бежать.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ</h4>
+                    <ul class="effect-list">
+                        <li>Все враги в радиусе <strong>10 метров</strong>, вступающие в бой, должны пройти проверку <strong>Хладнокровие СЛ 15</strong></li>
+                        <li>При провале: <strong>−1 к атакам</strong> против тебя до конца боя</li>
+                        <li>Проверка делается один раз для каждого врага</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ТЕХНИКА: РАНГ 10 -->
+            <div class="technique-card">
+                <div class="technique-header">
+                    <span class="technique-name">МАШИНА ВОЙНЫ</span>
+                    <span class="technique-rank">РАНГ 10</span>
+                </div>
+                
+                <div class="technique-meta">
+                    <div class="technique-meta-item">
+                        <span class="meta-label">Тип:</span>
+                        <span class="meta-value">Бесплатное действие (активация)</span>
+                    </div>
+                    <div class="technique-meta-item">
+                        <span class="meta-label">Длительность:</span>
+                        <span class="meta-value">3 раунда</span>
+                    </div>
+                </div>
+                
+                <p class="technique-description">
+                    Вершина боевого мастерства. Solo снимает все ограничители и работает на пределе 
+                    человеческих возможностей. Это красиво, смертоносно и разрушительно — 
+                    в том числе для самого Solo.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ (3 раунда)</h4>
+                    <ul class="effect-list">
+                        <li><strong>+2 ко всем атакам</strong></li>
+                        <li><strong>+2 к Уклонению</strong></li>
+                        <li>Иммунитет к <strong>страху и контролю разума</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="implant-warning">
+                    <h4>ОТКАТ</h4>
+                    <p>
+                        После окончания эффекта ты получаешь <strong>−2 ко всем действиям на 2 раунда</strong> 
+                        из-за истощения.
+                    </p>
+                </div>
+                
+                <div class="technique-limit">
+                    <span class="limit-icon">⚡</span>
+                    <span class="limit-text">ОГРАНИЧЕНИЕ: 1 раз за день.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЕКЦИЯ 4: ЭНДГЕЙМ ИМПЛАНТЫ -->
+        <div class="section">
+            <div class="section-number">04</div>
+            <h2>ЭНДГЕЙМ-ИМПЛАНТЫ ДЛЯ SOLO</h2>
+            
+            <p>
+                Эти имплантаты доступны <strong>только классу Solo</strong>. 
+                Они представляют собой вершину военных технологий — экспериментальные разработки 
+                корпораций, украденные прототипы и чёрные проекты.
+            </p>
+
+            <div class="warning-box">
+                <h4>ОГРАНИЧЕНИЕ ДОСТУПА</h4>
+                <p>
+                    Импланты 4-го и 5-го уровней нельзя просто купить. Они требуют связей, квестов 
+                    или особых обстоятельств. Даже имея деньги, нужно найти того, кто согласится 
+                    их установить — и это не обычный рипердок.
+                </p>
+            </div>
+
+            <!-- ИМПЛАНТ: САНДЕВИСТАН MK.1 -->
+            <div class="implant-card">
+                <div class="implant-header">
+                    <span class="implant-name">САНДЕВИСТАН МК.1</span>
+                    <span class="implant-tier tier-3">УРОВЕНЬ 3: СПЕЦОПЕРАЦИИ</span>
+                </div>
+                
+                <div class="implant-stats">
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Цена</span>
+                        <span class="implant-stat-value">5,000 эб</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Потеря Человечности</span>
+                        <span class="implant-stat-value">3к6</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Хирургия</span>
+                        <span class="implant-stat-value">Госпиталь (СЛ 17)</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Доступ</span>
+                        <span class="implant-stat-value">Solo, Коп</span>
+                    </div>
+                </div>
+                
+                <p class="implant-description">
+                    Имплант ускорения рефлексов, разработанный Арасакой для элитных оперативников. 
+                    Активирует выброс синтетических нейромедиаторов, субъективно замедляя время.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ (2 раунда после активации)</h4>
+                    <ul class="effect-list">
+                        <li><strong>+3 к инициативе</strong></li>
+                        <li><strong>+2 к атакам</strong></li>
+                        <li><strong>+2 к Уклонению</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="implant-warning">
+                    <h4>ОТКАТ И ПЕРЕЗАРЯДКА</h4>
+                    <p>
+                        После окончания эффекта: <strong>−2 ко всем действиям на 1 раунд</strong>. 
+                        Перезарядка: <strong>1 час</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ИМПЛАНТ: КЕРЕНЗИКОВ MK.2 -->
+            <div class="implant-card">
+                <div class="implant-header">
+                    <span class="implant-name">КЕРЕНЗИКОВ МК.2</span>
+                    <span class="implant-tier tier-3">УРОВЕНЬ 3: СПЕЦОПЕРАЦИИ</span>
+                </div>
+                
+                <div class="implant-stats">
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Цена</span>
+                        <span class="implant-stat-value">3,000 эб</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Потеря Человечности</span>
+                        <span class="implant-stat-value">3к6</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Хирургия</span>
+                        <span class="implant-stat-value">Госпиталь (СЛ 17)</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Доступ</span>
+                        <span class="implant-stat-value">Solo, Кочевник</span>
+                    </div>
+                </div>
+                
+                <p class="implant-description">
+                    Усовершенствованная система рефлексов, интегрированная в нервную систему. 
+                    В отличие от Сандевистана, работает постоянно и имеет аварийную систему уклонения.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ (постоянный)</h4>
+                    <ul class="effect-list">
+                        <li><strong>+1 к Реакции</strong> (максимум 10)</li>
+                        <li>Один раз за бой: <strong>автоматическое уклонение</strong> от одной атаки дальнего боя (без броска)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ИМПЛАНТ: РУКИ ГОРИЛЛЫ MK.2 -->
+            <div class="implant-card">
+                <div class="implant-header">
+                    <span class="implant-name">РУКИ ГОРИЛЛЫ МК.2</span>
+                    <span class="implant-tier tier-3">УРОВЕНЬ 3: СПЕЦОПЕРАЦИИ</span>
+                </div>
+                
+                <div class="implant-stats">
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Цена</span>
+                        <span class="implant-stat-value">4,000 эб</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Потеря Человечности</span>
+                        <span class="implant-stat-value">3к6</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Хирургия</span>
+                        <span class="implant-stat-value">Госпиталь (СЛ 17)</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Доступ</span>
+                        <span class="implant-stat-value">Solo, Техник</span>
+                    </div>
+                </div>
+                
+                <p class="implant-description">
+                    Гидравлические кибер-руки с усиленным каркасом. 
+                    Превращают владельца в ходячий таран.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ (постоянный)</h4>
+                    <ul class="effect-list">
+                        <li><strong>+4 к Телу</strong> для проверок силы (ломать, поднимать, держать)</li>
+                        <li>Урон рукопашной: <strong>3к6</strong></li>
+                        <li>Можно пробивать тонкие стены и двери без инструментов</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ИМПЛАНТ: САНДЕВИСТАН MK.3 -->
+            <div class="implant-card">
+                <div class="implant-header">
+                    <span class="implant-name">САНДЕВИСТАН МК.3 «МИЛИТЕК АПОГЕЙ»</span>
+                    <span class="implant-tier tier-4">УРОВЕНЬ 4: ЧЁРНЫЕ ОПЕРАЦИИ</span>
+                </div>
+                
+                <div class="implant-stats">
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Цена</span>
+                        <span class="implant-stat-value">12,000 эб</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Потеря Человечности</span>
+                        <span class="implant-stat-value">4к6</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Хирургия</span>
+                        <span class="implant-stat-value">Госпиталь (СЛ 17) + спецхирург</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Доступ</span>
+                        <span class="implant-stat-value">ТОЛЬКО SOLO</span>
+                    </div>
+                </div>
+                
+                <p class="implant-description">
+                    Секретная разработка Милитек для проекта «чёрных оперативников». 
+                    Выводит тело на предел человеческих возможностей — и за этот предел.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ (3 раунда после активации)</h4>
+                    <ul class="effect-list">
+                        <li><strong>+5 к инициативе</strong></li>
+                        <li><strong>+3 к атакам</strong></li>
+                        <li><strong>+3 к Уклонению</strong></li>
+                        <li><strong>Дополнительное действие движения</strong> каждый раунд</li>
+                    </ul>
+                </div>
+                
+                <div class="implant-warning">
+                    <h4>ОТКАТ И ПЕРЕЗАРЯДКА</h4>
+                    <p>
+                        После окончания эффекта: <strong>−3 ко всем действиям на 2 раунда</strong> и <strong>1к6 урона</strong> 
+                        от перегрузки систем. Перезарядка: <strong>4 часа</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ИМПЛАНТ: ДРАКОНЬЯ КОЖА -->
+            <div class="implant-card">
+                <div class="implant-header">
+                    <span class="implant-name">ПРОЕКТ «ДРАКОНЬЯ КОЖА»</span>
+                    <span class="implant-tier tier-4">УРОВЕНЬ 4: ЧЁРНЫЕ ОПЕРАЦИИ</span>
+                </div>
+                
+                <div class="implant-stats">
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Цена</span>
+                        <span class="implant-stat-value">10,000 эб</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Потеря Человечности</span>
+                        <span class="implant-stat-value">4к6</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Хирургия</span>
+                        <span class="implant-stat-value">Госпиталь (СЛ 17)</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Доступ</span>
+                        <span class="implant-stat-value">ТОЛЬКО SOLO</span>
+                    </div>
+                </div>
+                
+                <p class="implant-description">
+                    Экспериментальная субдермальная броня нового поколения. 
+                    Нановолокна вплетены в кожу и мышцы, создавая невидимую защиту.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ (постоянный)</h4>
+                    <ul class="effect-list">
+                        <li><strong>СП 15</strong> по всему телу (субдермальная)</li>
+                        <li>Регенерация <strong>1 СП брони в раунд</strong></li>
+                        <li>Визуально незаметно (<strong>СЛ 20</strong> чтобы обнаружить)</li>
+                        <li>Не стакается с другой субдермальной бронёй</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ИМПЛАНТ: БОЕВОЙ ПРОЦЕССОР -->
+            <div class="implant-card">
+                <div class="implant-header">
+                    <span class="implant-name">БОЕВОЙ ПРОЦЕССОР «ТАКТИК»</span>
+                    <span class="implant-tier tier-4">УРОВЕНЬ 4: ЧЁРНЫЕ ОПЕРАЦИИ</span>
+                </div>
+                
+                <div class="implant-stats">
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Цена</span>
+                        <span class="implant-stat-value">8,000 эб</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Потеря Человечности</span>
+                        <span class="implant-stat-value">4к6</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Хирургия</span>
+                        <span class="implant-stat-value">Госпиталь (СЛ 17)</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Доступ</span>
+                        <span class="implant-stat-value">ТОЛЬКО SOLO</span>
+                    </div>
+                </div>
+                
+                <p class="implant-description">
+                    Нейральный сопроцессор, оптимизированный для боевых вычислений. 
+                    Анализирует поле боя и противников в реальном времени.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ (постоянный)</h4>
+                    <ul class="effect-list">
+                        <li>В начале боя автоматически знаешь <strong>инициативу всех видимых врагов</strong></li>
+                        <li><strong>+2 к атакам</strong> против врагов, которых уже атаковал в этом бою</li>
+                        <li>Один раз за бой: <strong>переброс любого боевого броска</strong> (атака, урон, защита)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ИМПЛАНТ: БЕРСЕРК -->
+            <div class="implant-card">
+                <div class="implant-header">
+                    <span class="implant-name">БЕРСЕРК МК.4 «ОНИРОЙ»</span>
+                    <span class="implant-tier tier-5">УРОВЕНЬ 5: ПРОТОТИП</span>
+                </div>
+                
+                <div class="implant-stats">
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Цена</span>
+                        <span class="implant-stat-value">КВЕСТ</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Потеря Человечности</span>
+                        <span class="implant-stat-value">2к6</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Хирургия</span>
+                        <span class="implant-stat-value">Специальная</span>
+                    </div>
+                    <div class="implant-stat">
+                        <span class="implant-stat-label">Доступ</span>
+                        <span class="implant-stat-value">ТОЛЬКО SOLO + КВЕСТ</span>
+                    </div>
+                </div>
+                
+                <p class="implant-description">
+                    Боевая система, превращающая владельца в неостановимую машину разрушения. 
+                    Отключает болевые рецепторы и выбрасывает коктейль боевых стимуляторов. 
+                    Очень опасно. Очень эффективно.
+                </p>
+                
+                <div class="technique-effect">
+                    <h4>ЭФФЕКТ (5 раундов после активации)</h4>
+                    <ul class="effect-list">
+                        <li><strong>+4 к Телу</strong></li>
+                        <li><strong>+4 к урону</strong> в рукопашной</li>
+                        <li>Иммунитет к боли (игнорируешь <strong>все штрафы от ранений</strong>)</li>
+                        <li><strong>Не можешь умереть</strong> пока эффект активен (при 0 ОЗ продолжаешь действовать)</li>
+                    </ul>
+                </div>
+                
+                <div class="implant-warning">
+                    <h4>ОТКАТ И ПОБОЧНЫЙ ЭФФЕКТ</h4>
+                    <p>
+                        После окончания эффекта: <strong>2к6 урона</strong> и <strong>−4 ко всему на 10 минут</strong>. 
+                        При каждой активации бросок <strong>1к10</strong>. На результат <strong>1</strong> — 
+                        временный <strong>кибер-психоз</strong>: ГМ контролирует персонажа <strong>1к6 раундов</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЕКЦИЯ 5: СРАВНЕНИЕ -->
+        <div class="section">
+            <div class="section-number">05</div>
+            <h2>СРАВНЕНИЕ: SOLO ПРОТИВ ДРУГИХ</h2>
+            
+            <p>
+                Чтобы показать, насколько переработанный Solo отличается от обычного боевого персонажа, 
+                сравним их в типичной боевой ситуации.
+            </p>
+
+            <h3>СИТУАЦИЯ: БОЙ ПРОТИВ 4 ГАНГСТЕРОВ</h3>
+
+            <div class="comparison-block">
+                <div class="comparison-item standard">
+                    <h4>ТЕХНИК (РЕАКЦИЯ 8, ПИСТОЛЕТ 6)</h4>
+                    <ul class="comparison-list">
+                        <li>
+                            <span class="comparison-label">Инициатива</span>
+                            <span class="comparison-value">8 + 1к10</span>
+                        </li>
+                        <li>
+                            <span class="comparison-label">Атака</span>
+                            <span class="comparison-value">14 + 1к10</span>
+                        </li>
+                        <li>
+                            <span class="comparison-label">Крит. урон</span>
+                            <span class="comparison-value">Стандартный</span>
+                        </li>
+                        <li>
+                            <span class="comparison-label">Снижение урона</span>
+                            <span class="comparison-value">—</span>
+                        </li>
+                        <li>
+                            <span class="comparison-label">Особые приёмы</span>
+                            <span class="comparison-value">—</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="comparison-item solo">
+                    <h4>SOLO РАНГ 5 (РЕАКЦИЯ 8, ПИСТОЛЕТ 6)</h4>
+                    <ul class="comparison-list">
+                        <li>
+                            <span class="comparison-label">Инициатива</span>
+                            <span class="comparison-value">11 + 1к10 (+3)</span>
+                        </li>
+                        <li>
+                            <span class="comparison-label">Атака (Фокус)</span>
+                            <span class="comparison-value">15 + 1к10 (+1)</span>
+                        </li>
+                        <li>
+                            <span class="comparison-label">Крит. урон</span>
+                            <span class="comparison-value">+2к6</span>
+                        </li>
+                        <li>
+                            <span class="comparison-label">Снижение урона</span>
+                            <span class="comparison-value">−1 ко входящему</span>
+                        </li>
+                        <li>
+                            <span class="comparison-label">Особые приёмы</span>
+                            <span class="comparison-value">Фокус, Неумолимый</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>ЭНДГЕЙМ-SOLO С ИМПЛАНТАМИ</h3>
+            
+            <p>
+                <strong>Solo Ранг 7</strong> + Сандевистан Мк.3 + Драконья Кожа + Боевой Процессор:
+            </p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ПАРАМЕТР</th>
+                        <th>ЗНАЧЕНИЕ</th>
+                        <th>ИСТОЧНИК</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Инициатива</td>
+                        <td><span class="stat-bonus">+9 к броску</span></td>
+                        <td>+4 (ранг) +5 (Сандевистан)</td>
+                    </tr>
+                    <tr>
+                        <td>Атака</td>
+                        <td><span class="stat-bonus">+4 к броску</span></td>
+                        <td>+3 (Сандевистан) +1 (Фокус)</td>
+                    </tr>
+                    <tr>
+                        <td>Крит. урон</td>
+                        <td><span class="stat-bonus">+3к6</span></td>
+                        <td>Ранг 7</td>
+                    </tr>
+                    <tr>
+                        <td>Броня</td>
+                        <td><span class="stat-bonus">СП 15</span></td>
+                        <td>Драконья Кожа</td>
+                    </tr>
+                    <tr>
+                        <td>Снижение урона</td>
+                        <td><span class="stat-bonus">−2</span></td>
+                        <td>Ранг 7</td>
+                    </tr>
+                    <tr>
+                        <td>Уклонение</td>
+                        <td><span class="stat-bonus">+3</span></td>
+                        <td>Сандевистан</td>
+                    </tr>
+                    <tr>
+                        <td>Переброс</td>
+                        <td><span class="stat-bonus">1/бой</span></td>
+                        <td>Боевой Процессор</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <h4>БАЛАНС</h4>
+                <p>
+                    Это <strong>очень</strong> мощно — но это эндгейм. Такая сборка стоит <strong>30,000+ эб</strong> 
+                    плюс требует квестов и связей. Сандевистан работает только <strong>3 раунда</strong>, 
+                    потом откат. А Потеря Человечности за всё это — около <strong>12к6</strong>. 
+                    Персонаж буквально становится машиной — со всеми вытекающими.
+                </p>
+            </div>
+        </div>
+
+        <!-- СЕКЦИЯ 6: СОВЕТЫ ДЛЯ ГМ -->
+        <div class="section">
+            <div class="section-number">06</div>
+            <h2>СОВЕТЫ ДЛЯ ГМ</h2>
+            
+            <h3>КАК ВВОДИТЬ ЭТУ СИСТЕМУ</h3>
+            
+            <p>
+                <strong>1. Постепенно.</strong> Начните с базовых бонусов и техник ранга 1-4. 
+                Не давайте доступ к имплантам 4-5 уровня сразу — пусть игроки заработают их.
+            </p>
+            
+            <p>
+                <strong>2. Через историю.</strong> Импланты 4-го уровня должны быть наградой за серьёзные квесты. 
+                5-й уровень — это награды, определяющие кампанию, возможно, финальный лут.
+            </p>
+            
+            <p>
+                <strong>3. С последствиями.</strong> Помните про Потерю Человечности. 
+                Solo с полным набором эндгейм-имплантов будет на грани кибер-психоза. 
+                Это должно отражаться в отыгрыше.
+            </p>
+
+            <h3>БАЛАНС С КОМАНДОЙ</h3>
+            
+            <p>
+                Solo теперь <strong>значительно</strong> сильнее в бою. Это нормально — это его специализация. 
+                Но убедитесь, что у других игроков есть свои моменты славы:
+            </p>
+            
+            <ul class="effect-list">
+                <li><strong>Нетраннер</strong> решает проблемы в Сети, которые Solo не может пробить</li>
+                <li><strong>Техник</strong> чинит, модифицирует и создаёт снаряжение для всех</li>
+                <li><strong>Медтехник</strong> поддерживает команду на ногах</li>
+                <li><strong>Фиксер</strong> находит работу и связи</li>
+                <li><strong>Рокер</strong> влияет на толпы и общественное мнение</li>
+            </ul>
+            
+            <p>
+                Solo убивает врагов. Но Solo не взломает систему безопасности, не починит сломанный AV, 
+                не договорится с фиксером и не поднимет толпу на бунт.
+            </p>
+        </div>
+
+        <!-- ФУТЕР -->
+        <div class="footer">
+            <div class="footer-logo">НАЙТ-СИТИ 2045</div>
+            <p class="footer-text">Хоумбрю дополнение для Киберпанк РЕД</p>
+            <p class="footer-disclaimer">
+                Это фанатский материал. Киберпанк РЕД является собственностью Р. Талсориан Геймс.
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>
